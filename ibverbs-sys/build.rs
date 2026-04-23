@@ -18,7 +18,7 @@ fn build_vendored_rdma() -> String {
         // since we never actually _install_ anything when building here, we should be able to
         // safely set this to any short path. simply by convention we set it to `/usr`.
         .define("CMAKE_INSTALL_PREFIX", "/usr")
-        .no_build_target(true)
+        .build_target("ibverbs")
         .build();
     let built_in = built_in
         .into_os_string()
